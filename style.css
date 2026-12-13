@@ -645,11 +645,7 @@ body:has(dialog[open]) {
 nav {
   gap: clamp(14px, 2.5vw, 36px);
 }
-#arm64[aria-disabled] {
-  cursor: default;
-  color: #c8bfcb;
-  transform: none;
-}
+
 .support {
   border-top: var(--border);
   max-width: 960px;
@@ -725,4 +721,12 @@ nav {
   nav.open {
     gap: 0;
   }
+}
+
+.os { width:1.38em; height:1.38em; fill:currentColor; flex:none }
+.get .downloads { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); max-width:560px; margin-inline:auto }
+.get .downloads .pill {justify-content:flex-start; padding-inline:30px; gap:14px}
+@media(max-width:620px){
+ .get .downloads {grid-template-columns:1fr; max-width:280px}
+ .get .downloads .pill {padding-inline:28px}
 }

@@ -32,62 +32,28 @@ dialog.onclick = (e) => {
 // The hero offers a one-click download when the platform is known.
 // The navigation always provides access to the complete platform list.
 const platform = navigator.userAgentData?.platform || navigator.userAgent;
-const android = /Android/i.test(platform);
-const target = android
-  ? "arm64"
-  : /Win(dows|32|64)/i.test(platform)
-    ? "win"
-    : null;
-function quickDownload() {
-  if (!target || !document.getElementById(target).hasAttribute("href")) return;
+const target = /Android/i.test(platform) ? "arm64"
+  : /Win(dows|32|64)/i.test(platform) ? "win"
+  : /Linux/i.test(platform) && !/CrOS|aarch64|armv[78]/i.test(navigator.userAgent) ? "linux" : null;
+if (target) {
+  const button = document.getElementById(target);
+  button.classList.add("hot");
   const quick = document.getElementById("quick");
-  quick.href = document.getElementById(target).getAttribute("href");
+  quick.href = button.href;
   quick.setAttribute("download", "");
-  quick.querySelector("span").textContent = android
-    ? "Get Android 64-bit"
-    : "Get Windows x64";
+  quick.querySelector("svg").replaceWith(button.querySelector("svg").cloneNode(true));
+  quick.querySelector("span").textContent = {
+    arm64: "Get Android 64-bit", win: "Get Windows x64", linux: "Get Linux x64"
+  }[target];
   const other = document.createElement("a");
   other.className = "others";
   other.href = "#get";
   other.textContent = "All downloads";
   quick.parentElement.after(other);
 }
-quickDownload();
 const repo = "https://github.com/september375/Luma-Music";
 const api = "https://api.github.com/repos/september375/Luma-Music";
 const el = (id) => document.getElementById(id);
-const arm = el("arm64");
-if (!arm.hasAttribute("href")) {
-  fetch(api + "/releases/480271313/assets?per_page=100", { cache: "no-cache" })
-    .then((r) => r.json())
-    .then((files) => {
-      const file = files.find(
-        (f) => f.name === "Luma64.apk" && f.state === "uploaded",
-      );
-      if (!file) return;
-      arm.href = repo + "/releases/download/v1.0/Luma64.apk";
-      arm.removeAttribute("aria-disabled");
-      arm.setAttribute("download", "");
-      arm.lastChild.textContent = "Android 64-bit · APK";
-      el("architecture").textContent =
-        "Choose 64-bit for arm64-v8a or 32-bit for armeabi-v7a.";
-      if (android) quickDownload();
-      if (/^sha256:[a-f0-9]{64}$/i.test(file.digest)) {
-        const checks = document.querySelector('[download="SHA256SUMS.txt"]');
-        checks.href =
-          "data:text/plain;base64," +
-          btoa(
-            atob(checks.href.split(",")[1]) +
-              file.digest.slice(7) +
-              "  Luma64.apk\n",
-          );
-      }
-    })
-    .catch(() => {
-      el("architecture").textContent =
-        "Couldn’t check ARM64 availability. See the v1.0 release notes for all files.";
-    });
-}
 const list = el("threads"),
   notice = el("notice"),
   search = el("question-search");
