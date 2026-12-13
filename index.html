@@ -32,7 +32,7 @@
 </defs></svg>
 <header>
 <a class="brand" href="#top"><img src="assets/logo.svg" width="36" height="36" alt="">Luma Music</a>
-<nav id="links"><a href="#preview">Preview</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
+<nav id="links"><a href="#preview">Preview</a><a href="#features">Features</a><a href="#faq">FAQ</a><a href="#support">Support</a></nav>
 <a class="git pill" href="https://github.com/september375/Luma-Music"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
 <button class="mobile" aria-controls="links" aria-label="Toggle navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
 </header>
@@ -67,9 +67,10 @@
 <p>Luma is vibe coded with AI and developed in the open. Explore the code, build it for your device, or make your own version.</p>
 <div class="actions">
 <a class="pill hot" id="win" download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma-windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Windows x64 · ZIP</a>
-<a class="pill" id="apk" download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Android ARMv7 · Debug APK</a>
+<a class="pill" id="arm64" aria-disabled="true"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Android 64-bit · Pending</a>
+<a class="pill" id="apk" download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Android 32-bit · APK</a>
 </div>
-<small class="info">v1.0 · Windows portable · 94 MiB &nbsp; / &nbsp; Android test build · 37 MiB<br>Android requires 32-bit ARM support. ARM64-only devices are unsupported.</small>
+<small class="info">v1.0 · Windows portable · 94 MiB &nbsp; / &nbsp; Android ARMv7 debug · 37 MiB<br><span id="architecture">The ARM64 upload is pending. The 32-bit APK requires ARMv7 support.</span></small>
 <div class="platforms"><a download="SHA256SUMS.txt" href="data:text/plain;base64,ZDM4ZWQ2NjdkOWFiMWI1YmYwZGVjZDBjYWQ4YzBhM2YwZjk5NDk3ODA1YzQxMWZhN2NmMDhiN2NhNzI5MDM2NSAgTHVtYS13aW5kb3dzLXg2NC56aXAKNGVkOGE3MjFiZWNmM2EwNDQyNzEwZGRhYmUxYWZmZTQ3ZjI5ZGU2Y2MyMzFlYTBlZDVjNDE5NTAyZDhhMjNmNiAgTHVtYS5hcGsK">Checksums</a><a href="https://github.com/september375/Luma-Music">Source code</a><a href="https://github.com/september375/Luma-Music/releases/tag/v1.0">Release notes</a></div>
 </section>
 <section class="block faq" id="faq">
@@ -78,9 +79,19 @@
 <details><summary>Can I listen offline? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, for audio files you import from your device. Streaming and online discovery require an internet connection.</p></details>
 <details><summary>Can I move my Spotify playlists? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Import Playlist1.json or YourLibrary.json from your Spotify account export, or a CSV with song and artist names. Luma looks for matching tracks. It doesn’t copy audio or keep playlists in sync.</p></details>
 <details><summary>What does “vibe coded” mean? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The creator describes the ideas and uses AI to write and revise code. You can inspect the <a href="https://github.com/september375/Luma-Music">source on GitHub</a>, report issues and contribute changes.</p></details>
-<details><summary>How do I install Luma? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><a download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma-windows-x64.zip">Download Windows</a>, extract the entire ZIP and run luma-music.exe with its player folder beside it. On a compatible Android device, <a download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma.apk">download the debug APK</a> and open it to install. Linux and Android ARM64 are currently source-only here.</p></details>
+<details><summary>How do I install Luma? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><a download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma-windows-x64.zip">Download Windows</a>, extract the entire ZIP and run luma-music.exe with its player folder beside it. On Android, <a href="#get">choose the APK</a> for your device. Use 64-bit for arm64-v8a and 32-bit for armeabi-v7a. Open the downloaded APK to install it.</p></details>
 </div></section>
-</main>
+<section class="block support" id="support" aria-labelledby="community">
+<p class="label">Community support</p>
+<h2 id="community">Ask <em>Luma users.</em></h2>
+<p>Search recent questions or share a fix. You can read here without an account. Sign in to GitHub to post a public question or reply.</p>
+<div class="ask"><input type="search" aria-label="Search recent questions" placeholder="Search recent questions" maxlength="120" id="question-search">
+<a class="pill hot" id="ask" href="https://github.com/september375/Luma-Music/issues/new?title=%5BSupport%5D%20">Ask a question <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></div>
+<div class="filter"><button aria-pressed="true" id="all">All questions</button><button aria-pressed="false" id="unanswered">No replies</button><button id="refresh">Refresh</button></div>
+<p id="notice" role="status">Loading questions…</p>
+<div id="threads"></div>
+<a class="browse" href="https://github.com/september375/Luma-Music/issues?q=is%3Aissue%20support%20in%3Atitle">Browse questions on GitHub ↗</a>
+</section></main>
 <footer><a class="brand" href="#top"><img src="assets/logo.svg" width="28" height="28" alt="">Luma Music</a><span>Vibe coded by <a href="https://github.com/september375">september375</a></span><a href="https://github.com/september375/Luma-Music/blob/main/LICENSE">MIT License <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></footer>
 <dialog aria-label="App screenshot"><div><strong></strong><button aria-label="Close preview"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><img alt=""><p>App interface preview with a sample library</p></dialog>
 <script src="app.js"></script>

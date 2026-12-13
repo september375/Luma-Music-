@@ -612,12 +612,117 @@ body:has(dialog[open]) {
   }
 }
 
-.info {margin-top:20px;line-height:1.8}
-.others {font-size:13px;color:#eedbe3;margin:12px 0 -10px;text-decoration:underline;text-underline-offset:4px}
-.get .actions {flex-wrap:wrap}
-@media(max-width:460px){
- .hero .actions {gap:7px}
- .hero .actions .pill {font-size:12px;padding:0 12px;gap:6px}
- .hero .actions #quick {padding:0 14px}
- .hero .actions .pill:not(#quick) .icon {display:none}
+.info {
+  margin-top: 20px;
+  line-height: 1.8;
+}
+.others {
+  font-size: 13px;
+  color: #eedbe3;
+  margin: 12px 0 -10px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.get .actions {
+  flex-wrap: wrap;
+}
+@media (max-width: 460px) {
+  .hero .actions {
+    gap: 7px;
+  }
+  .hero .actions .pill {
+    font-size: 12px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .hero .actions #quick {
+    padding: 0 14px;
+  }
+  .hero .actions .pill:not(#quick) .icon {
+    display: none;
+  }
+}
+nav {
+  gap: clamp(14px, 2.5vw, 36px);
+}
+#arm64[aria-disabled] {
+  cursor: default;
+  color: #c8bfcb;
+  transform: none;
+}
+.support {
+  border-top: var(--border);
+  max-width: 960px;
+}
+.support > p:not(.label) {
+  color: #ccc1d1;
+  max-width: 680px;
+}
+.ask,
+.filter {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+}
+.ask input {
+  flex: 1;
+  min-width: 200px;
+  border: var(--border);
+  background: #ffffff09;
+  padding: 0 22px;
+  height: 52px;
+  border-radius: 40px;
+  color: white;
+  font: inherit;
+}
+.filter button,
+.browse,
+#threads a {
+  font-size: 14px;
+  font-weight: 700;
+}
+.filter button[aria-pressed="true"],
+.browse,
+#threads a {
+  color: var(--peach);
+}
+.filter #refresh {
+  margin-left: auto;
+}
+#threads details {
+  overflow-wrap: anywhere;
+  padding-bottom: 12px;
+}
+#threads summary small {
+  white-space: nowrap;
+}
+#threads p {
+  white-space: pre-wrap;
+  padding-top: 8px;
+}
+#threads details > div {
+  border-left: 2px solid #ff96896b;
+  padding-left: 20px;
+  margin-bottom: 14px;
+}
+.browse {
+  margin-top: 24px;
+}
+@media (max-width: 740px) {
+  .ask > * {
+    width: 100%;
+  }
+  .filter {
+    gap: 12px;
+  }
+  .filter button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 690px) {
+  nav.open {
+    gap: 0;
+  }
 }
