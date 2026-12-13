@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Luma Music — Open-source music player for desktop and Android</title>
+<meta name="description" content="Play local files and YouTube Music in Luma, an open-source, vibe-coded player for Windows, Linux and Android. Explore the app and get the source on GitHub.">
+<link rel="icon" href="assets/logo.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body id="top">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/></symbol>
+<symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/><circle cx="4" cy="20" r="2"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></symbol>
+<symbol id="i-smartphone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-library" viewBox="0 0 24 24"><path d="m16 6 4 14"/><path d="M12 6v14"/><path d="M8 8v12"/><path d="M4 4v16"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></symbol>
+<symbol id="i-sliders-horizontal" viewBox="0 0 24 24"><path d="M10 5H3"/><path d="M12 19H3"/><path d="M14 3v4"/><path d="M16 17v4"/><path d="M21 12h-9"/><path d="M21 19h-5"/><path d="M21 5h-7"/><path d="M8 10v4"/><path d="M8 12H3"/></symbol>
+<symbol id="i-list-music" viewBox="0 0 24 24"><path d="M16 5H3"/><path d="M11 12H3"/><path d="M11 19H3"/><path d="M21 16V5"/><circle cx="18" cy="16" r="3"/></symbol>
+<symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+<symbol id="i-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+<symbol id="i-code-xml" viewBox="0 0 24 24"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></symbol>
+<symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="m15 15 6 6"/><path d="m15 9 6-6"/><path d="M21 16v5h-5"/><path d="M21 8V3h-5"/><path d="M3 16v5h5"/><path d="m3 21 6-6"/><path d="M3 8V3h5"/><path d="M9 9 3 3"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/></symbol>
+
+<symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7a11.6 11.6 0 0 0-3.67 22.6c.58.1.79-.25.79-.56v-2.16c-3.23.7-3.91-1.37-3.91-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.06-.72.08-.71.08-.71 1.17.08 1.79 1.2 1.79 1.2 1.04 1.79 2.73 1.27 3.39.97.1-.75.41-1.26.74-1.55-2.58-.29-5.29-1.29-5.29-5.74 0-1.27.45-2.31 1.2-3.12-.12-.3-.52-1.48.11-3.08 0 0 .98-.31 3.19 1.19a11.1 11.1 0 0 1 5.81 0c2.21-1.5 3.18-1.19 3.18-1.19.64 1.6.24 2.78.12 3.08.75.81 1.2 1.85 1.2 3.12 0 4.46-2.72 5.44-5.31 5.73.42.36.79 1.07.79 2.16v3.17c0 .31.21.67.8.56A11.6 11.6 0 0 0 12 .7Z"/></symbol>
+</defs></svg>
+<header>
+<a class="brand" href="#top"><img src="assets/logo.svg" width="36" height="36" alt="">Luma Music</a>
+<nav id="links"><a href="#preview">Preview</a><a href="#features">Features</a><a href="#faq">FAQ</a></nav>
+<a class="git pill" href="https://github.com/september375/Luma-Music"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg> GitHub <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a>
+<button class="mobile" aria-controls="links" aria-label="Toggle navigation" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
+</header>
+<main>
+<section class="hero">
+<div class="badge"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg> Vibe coded <span></span> Open source</div>
+<h1>Luma <em>Music</em></h1>
+<p>Your local library and YouTube Music, together in one<br class="wide"> lightweight player for desktop and Android.</p>
+<div class="actions"><a href="#get" class="pill hot" id="quick"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> <span>Downloads</span></a><a class="pill" href="https://github.com/september375/Luma-Music"><svg class="icon" aria-hidden="true"><use href="#i-code-xml"/></svg> View source</a></div>
+<figure id="preview">
+<div class="screens">
+<button class="device desktop" aria-label="Enlarge desktop preview"><img src="assets/desktop.png" width="1860" height="1269" alt="Luma desktop Home with the library sidebar, Afterglow and recently played albums"></button>
+<button class="device android" aria-label="Enlarge Android preview"><img src="assets/android.png" width="780" height="1688" alt="Luma Android Now Playing screen with Afterglow artwork and playback controls"></button>
+</div>
+<figcaption><button data-screen="desktop"><svg class="icon" aria-hidden="true"><use href="#i-monitor"/></svg> Desktop <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button><button data-screen="android"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"/></svg> Android <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button></figcaption>
+</figure>
+</section>
+<section class="block" id="features">
+<p class="label"><svg class="icon" aria-hidden="true"><use href="#i-audio-lines"/></svg> Features</p><h2>Make it <em>yours.</em></h2>
+<div class="grid">
+<article><svg class="icon" aria-hidden="true"><use href="#i-library"/></svg><h3>One library</h3><p>Play files from your device or stream public YouTube Music tracks without leaving Luma.</p></article>
+<article><svg class="icon" aria-hidden="true"><use href="#i-compass"/></svg><h3>Personalized Discover</h3><p>Find new music based on your recent searches. Clear your history whenever you like.</p></article>
+<article><svg class="icon" aria-hidden="true"><use href="#i-list-music"/></svg><h3>Bring your playlists</h3><p>Paste a YouTube Music playlist link or import a Spotify data export to match songs in Luma.</p></article>
+<article><svg class="icon" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg><h3>Tune the sound</h3><p>Shape local playback with a five-band equalizer and crossfade between tracks.</p></article>
+<article><svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><h3>Glass or Studio</h3><p>Choose translucent Glass, warm Studio, or a light or dark theme. Performance mode turns down the effects.</p></article>
+<article><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><h3>Forgiving search</h3><p>Search local songs by title, artist or album in any order, even if you miss an accent or mistype a word.</p></article>
+</div>
+</section>
+<section class="block get" id="get">
+<p class="label"><svg class="icon" aria-hidden="true"><use href="#i-code-xml"/></svg> Open source</p>
+<h2>Get <em>Luma.</em></h2>
+<p>Luma is vibe coded with AI and developed in the open. Explore the code, build it for your device, or make your own version.</p>
+<div class="actions">
+<a class="pill hot" id="win" download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma-windows-x64.zip"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Windows x64 · ZIP</a>
+<a class="pill" id="apk" download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma.apk"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Android ARMv7 · Debug APK</a>
+</div>
+<small class="info">v1.0 · Windows portable · 94 MiB &nbsp; / &nbsp; Android test build · 37 MiB<br>Android requires 32-bit ARM support. ARM64-only devices are unsupported.</small>
+<div class="platforms"><a download="SHA256SUMS.txt" href="data:text/plain;base64,ZDM4ZWQ2NjdkOWFiMWI1YmYwZGVjZDBjYWQ4YzBhM2YwZjk5NDk3ODA1YzQxMWZhN2NmMDhiN2NhNzI5MDM2NSAgTHVtYS13aW5kb3dzLXg2NC56aXAKNGVkOGE3MjFiZWNmM2EwNDQyNzEwZGRhYmUxYWZmZTQ3ZjI5ZGU2Y2MyMzFlYTBlZDVjNDE5NTAyZDhhMjNmNiAgTHVtYS5hcGsK">Checksums</a><a href="https://github.com/september375/Luma-Music">Source code</a><a href="https://github.com/september375/Luma-Music/releases/tag/v1.0">Release notes</a></div>
+</section>
+<section class="block faq" id="faq">
+<h2>Questions<em>?</em></h2>
+<div>
+<details><summary>Can I listen offline? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, for audio files you import from your device. Streaming and online discovery require an internet connection.</p></details>
+<details><summary>Can I move my Spotify playlists? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes. Import Playlist1.json or YourLibrary.json from your Spotify account export, or a CSV with song and artist names. Luma looks for matching tracks. It doesn’t copy audio or keep playlists in sync.</p></details>
+<details><summary>What does “vibe coded” mean? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>The creator describes the ideas and uses AI to write and revise code. You can inspect the <a href="https://github.com/september375/Luma-Music">source on GitHub</a>, report issues and contribute changes.</p></details>
+<details><summary>How do I install Luma? <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><a download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma-windows-x64.zip">Download Windows</a>, extract the entire ZIP and run luma-music.exe with its player folder beside it. On a compatible Android device, <a download href="https://github.com/september375/Luma-Music/releases/download/v1.0/Luma.apk">download the debug APK</a> and open it to install. Linux and Android ARM64 are currently source-only here.</p></details>
+</div></section>
+</main>
+<footer><a class="brand" href="#top"><img src="assets/logo.svg" width="28" height="28" alt="">Luma Music</a><span>Vibe coded by <a href="https://github.com/september375">september375</a></span><a href="https://github.com/september375/Luma-Music/blob/main/LICENSE">MIT License <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></footer>
+<dialog aria-label="App screenshot"><div><strong></strong><button aria-label="Close preview"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button></div><img alt=""><p>App interface preview with a sample library</p></dialog>
+<script src="app.js"></script>
+</body></html>
