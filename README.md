@@ -6,7 +6,7 @@ To publish alongside the app, copy these files into the repository's docs folder
 
 Edit index.html for text and links, style.css for layout, and app.js for the screenshot viewer and navigation. The desktop and Android previews are browser captures of the Luma interface with fictional tracks and original sample covers. They do not verify playback on physical devices.
 
-Windows, Linux and Android downloads use the public GitHub release at https://github.com/september375/Luma-Music/releases/tag/v1.0. No local installer files are needed. For a future release update the direct links, version label, file sizes and SHA256SUMS data in index.html. The main button reads its URL from the platform links.
+Downloads follow the GitHub Latest release. Publish all four assets using the same names each time (Luma-windows-x64.zip, Luma-linux-x64.tar.gz, Luma64.apk and Luma.apk). Include current checksums in the release notes or assets. The hero button follows the platform links.
 
 The Luma logo is from the app. Manrope, Instrument Serif and Lucide licenses accompany the site. GitHub's mark identifies the linked service.
 
